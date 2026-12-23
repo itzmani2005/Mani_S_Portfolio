@@ -5,11 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Mani S | Software Developer &amp; Data Analyst</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23205bea' d='M1 27V7a2 2 0 0 1 3.4-1.4L15 16l-2.8 2.8L5 11.6V23h3L26 5h5v22h-4V10L10 27Zm16-4 4-4 4 4v4h-4Z'/%3E%3C/svg%3E">
   <meta name="description" content="Explore Mani S’s software and data projects, including a Tamil and English AI voice appointment agent for MS Bike Care, Spensa and Power BI dashboards.">
+  <link rel="preload" as="image" href="images/pastel-wave.webp" fetchpriority="high">
+  <script id="font-preloads">
+    // Local files use the CSS declarations directly. Only hosted pages need early requests.
+    if (location.protocol === "https:" || location.protocol === "http:") {
+      for (const weight of [400, 500, 600, 700]) {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "font";
+        link.type = "font/woff2";
+        link.crossOrigin = "anonymous";
+        link.href = "fonts/poppins-" + weight + ".woff2";
+        document.head.append(link);
+      }
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
-  <script defer src="images/desktop-texture.js"></script>
-  <script defer src="desktop.js"></script>
+  <script defer fetchpriority="low" src="script.js"></script>
+  <script defer fetchpriority="low" src="images/desktop-texture.js"></script>
+  <script defer fetchpriority="low" src="desktop.js"></script>
 </head>
 <body>
 <a class="skip" href="#hero">Skip to content</a>
@@ -78,14 +94,14 @@
     <div class="wrap">
       <h2>Technical skills</h2>
       <ul class="tools">
-        <li><img src="images/skills/java.svg" alt="" width="40" height="40">Java</li>
-        <li><img src="images/skills/database.svg" alt="" width="40" height="40">SQL</li>
-        <li><img src="images/skills/html5.svg" alt="" width="40" height="40">HTML</li>
-        <li><img src="images/skills/css3-alt.svg" alt="" width="40" height="40">CSS</li>
-        <li><img src="images/skills/git-alt.svg" alt="" width="40" height="40">Git &amp; GitHub</li>
-        <li><img src="images/skills/chart-bar.svg" alt="" width="40" height="40">Power BI</li>
-        <li><img src="images/skills/figma.svg" alt="" width="40" height="40">Figma</li>
-        <li><img src="images/skills/js.svg" alt="" width="40" height="40">JavaScript</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/java.svg" alt="" width="40" height="40">Java</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/database.svg" alt="" width="40" height="40">SQL</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/html5.svg" alt="" width="40" height="40">HTML</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/css3-alt.svg" alt="" width="40" height="40">CSS</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/git-alt.svg" alt="" width="40" height="40">Git &amp; GitHub</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/chart-bar.svg" alt="" width="40" height="40">Power BI</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/figma.svg" alt="" width="40" height="40">Figma</li>
+        <li><img loading="lazy" decoding="async" fetchpriority="low" src="images/skills/js.svg" alt="" width="40" height="40">JavaScript</li>
       </ul>
     </div>
   </section>
@@ -112,7 +128,7 @@
       <div class="project-grid">
         <a class="project panel" href="#voice-agent" aria-label="Explore AI Voice Appointment Agent">
           <div class="art voice-art">
-            <img src="images/voice-agent/showcase.png" width="327" height="191" alt="" loading="lazy">
+            <img src="images/voice-agent/showcase.webp" width="327" height="191" alt="" loading="lazy" decoding="async" fetchpriority="low">
           </div>
           <div class="project-copy">
             <p class="label">MS Bike Care</p>
@@ -123,7 +139,7 @@
           </div>
         </a>
         <a class="project panel" href="https://spensa.live" target="_blank" rel="noopener noreferrer">
-          <div class="art"><img src="images/Spensa/spensa.webp" width="520" height="464" alt="Spensa logo" loading="lazy"></div>
+          <div class="art"><img src="images/Spensa/spensa.webp" width="520" height="464" alt="Spensa logo" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="project-copy">
             <p class="label">Solo developer</p>
             <h3>Spensa</h3>
@@ -135,36 +151,21 @@
       </div>
     </div>
   </section>
-  <section id="contact" class="wrap split">
-    <div>
-      <h2>Get in touch</h2>
-      <p>Have a question or an opportunity in mind? Send me a message or reach me directly.</p>
-      <a href="mailto:mani.pvt.sr@gmail.com"><svg><use href="#mail"/></svg>mani.pvt.sr@gmail.com</a>
-      <a href="tel:+917904044828"><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 2-4 1Q5 18 3 7q-1-3 1-4Z"/></svg>+91 7904044828</a>
-    </div>
-    <form id="message-form" class="panel" method="post" action="https://formsubmit.co/mani.pvt.sr@gmail.com">
-      <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" pattern=".+@.+[.].+" required></label>
-      <label>Subject<input name="subject" maxlength="150" required></label>
-      <label>Message<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
-      <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_template" value="table">
-      <button class="btn" type="submit" aria-describedby="message-status">
-        <span>Send Message</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 10l8 3 4 9 8-20ZM10 13 22 2"/></svg>
-      </button>
-      <p role="status" id="message-status" aria-live="polite">Messages go to Mani S via FormSubmit.</p>
-      <button type="button" id="stop-waiting" hidden>Stop waiting</button>
-      <div id="draft-options" hidden>
-        <div class="draft-actions">
-          <a id="gmail-draft" target="_blank" rel="noopener noreferrer">Open Gmail <svg aria-hidden="true"><use href="#out"/></svg></a>
-          <a id="mail-draft"><svg aria-hidden="true"><use href="#mail"/></svg>Use email app</a>
-        </div>
-        <label id="long-draft" hidden>Copy this text into your email
-          <textarea rows="4" readonly></textarea>
-        </label>
-      </div>
-    </form>
+  <section id="contact" class="wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in touch</h2>
+    <p>Click my email address to send me a message or my mobile number to call me.</p>
+    <address class="contact-links">
+      <a href="mailto:mani.pvt.sr@gmail.com">
+        <svg aria-hidden="true"><use href="#mail"/></svg>
+        <span><small>Email</small>mani.pvt.sr@gmail.com</span>
+        <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <a href="tel:+917904044828">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 2-4 1Q5 18 3 7q-1-3 1-4Z"/></svg>
+        <span><small>Mobile</small>+91 7904044828</span>
+        <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </address>
   </section>
   <div id="voice-agent" tabindex="-1" aria-labelledby="agent-title" role="region">
     <div class="case-wrap">
@@ -177,7 +178,7 @@
           <div class="tags"><span>Sarvam AI</span><span>n8n</span><span>Google Sheets</span><span>REST API</span><span>JavaScript</span></div>
         </div>
         <div class="art voice-art">
-          <img src="images/voice-agent/showcase.png" width="327" height="191" alt="A white voice waveform inside a glowing purple circle" loading="lazy">
+          <img src="images/voice-agent/showcase.webp" width="327" height="191" alt="A white voice waveform inside a glowing purple circle" loading="lazy" decoding="async" fetchpriority="low">
         </div>
       </section>
       <section class="case-overview">
@@ -196,7 +197,7 @@
           <p>The workflow returns the result to the voice agent, which explains the outcome to the customer.</p>
         </div>
         <button class="case-image" type="button" aria-label="Enlarge system architecture" aria-haspopup="dialog">
-          <img src="images/voice-agent/architecture.png" width="675" height="837" loading="lazy" alt="Customer voice input flows to Sarvam AI and then n8n. Business rules and Google Sheets determine the response returned to Sarvam AI.">
+          <img src="images/voice-agent/architecture.webp" width="675" height="837" loading="lazy" alt="Customer voice input flows to Sarvam AI and then n8n. Business rules and Google Sheets determine the response returned to Sarvam AI.">
           <svg aria-hidden="true"><use href="#expand"/></svg>
         </button>
       </section>
@@ -205,7 +206,7 @@
         <h2>Automation workflow</h2>
         <p>A webhook receives the customer’s details. n8n combines data from two Google Sheets lookups and runs a JavaScript availability check. If the slot is open, n8n adds a booking row. Either way, it sends the result back to the voice agent.</p>
         <button class="case-image" type="button" aria-label="Enlarge automation workflow" aria-haspopup="dialog">
-          <img src="images/voice-agent/workflow.jpg" width="1718" height="563" loading="lazy" alt="n8n workflow with a webhook, two sheet reads, JavaScript, a merge and an If node. One path appends a row and both paths respond to the webhook.">
+          <img src="images/voice-agent/workflow.webp" width="1718" height="563" loading="lazy" alt="n8n workflow with a webhook, two sheet reads, JavaScript, a merge and an If node. One path appends a row and both paths respond to the webhook.">
           <svg aria-hidden="true"><use href="#expand"/></svg>
         </button>
       </section>
@@ -214,7 +215,7 @@
         <h2>Automation results</h2>
         <p>Each successful booking gets a unique booking ID. Google Sheets stores the customer’s name and phone number, bike model, service ID, appointment date and time, booking status and creation timestamp.</p>
         <button class="case-image" type="button" aria-label="Enlarge booking records" aria-haspopup="dialog">
-          <img src="images/voice-agent/bookings.jpeg" width="1295" height="300" loading="lazy" alt="Google Sheets showing nine MS Bike Care booking records, each with a pending status.">
+          <img src="images/voice-agent/bookings.webp" width="1295" height="300" loading="lazy" alt="Google Sheets showing nine MS Bike Care booking records, each with a pending status.">
           <svg aria-hidden="true"><use href="#expand"/></svg>
         </button>
       </section>
@@ -239,6 +240,20 @@
     </div>
   </div>
 </main>
+<dialog id="mail-picker" aria-labelledby="mail-heading" aria-describedby="mail-recipient">
+  <div>
+    <button type="button" aria-label="Close email options">×</button>
+    <h2 id="mail-heading">Choose an email app</h2>
+    <p id="mail-recipient"></p>
+    <a id="gmail" target="_blank" rel="noopener noreferrer" autofocus>
+      <svg aria-hidden="true"><use href="#mail"/></svg>Gmail<svg aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <a id="outlook" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true"><use href="#mail"/></svg>Outlook<svg aria-hidden="true"><use href="#out"/></svg>
+    </a>
+    <a id="default-mail">Use my default email app</a>
+  </div>
+</dialog>
 <dialog id="image-viewer" aria-labelledby="image-title">
   <div class="viewer-bar">
     <strong id="image-title"></strong>

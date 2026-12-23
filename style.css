@@ -54,7 +54,7 @@ nav [aria-current]:after,nav a:hover:after{transform:scale(1)}
   background:radial-gradient(ellipse 51% 70% at 22% 48%,#ffffffad 0%,#ffffff66 54%,transparent),
              url(images/pastel-wave.webp) 40% center/cover no-repeat;
 }
-.intro{order:-1;width:min(41%,610px);padding-left:2%;animation:rise .7s ease-out}
+.intro{order:-1;width:min(41%,610px);padding-left:2%;animation:intro-rise .45s ease-out}
 #desktop{
   position:relative;width:min(49%,730px);aspect-ratio:1.08;
   max-height:max(475px,100svh - var(--header) - 90px);
@@ -189,7 +189,20 @@ article p{margin:12px 0 0;max-width:66ch}
 .voice-example blockquote{margin:18px 0 0;font-size:clamp(19px,1.8vw,25px);font-weight:500;line-height:1.55;letter-spacing:-.02em}
 
 /* Native modal keeps the original diagram resolution available on small screens. */
-html:has(#image-viewer[open]){overflow:hidden}
+html:has(dialog[open]){overflow:hidden}
+#mail-picker{border:0;padding:0;width:min(410px,92vw);max-width:none;border-radius:22px;color:var(--ink);background:white;box-shadow:0 20px 80px #10234e40}
+#mail-picker::backdrop{background:#0c1a3b80}
+#mail-picker>div{padding:32px clamp(18px,5vw,30px) 18px}
+#mail-picker button{position:absolute;right:6px;top:6px;width:44px;height:44px;justify-content:center;font-size:24px;color:var(--muted)}
+#mail-picker h2{font-size:clamp(20px,6vw,25px);margin:0 22px 8px 0}
+#mail-picker p{font-size:14px;margin-bottom:22px;overflow-wrap:anywhere}
+#mail-picker a{display:flex;gap:14px;min-height:48px;margin-top:12px;color:var(--accent);justify-content:center;font-size:14px}
+#mail-picker a[target]{justify-content:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--ink);font-size:16px}
+#mail-picker a[target]:hover{background:var(--pale);border-color:var(--accent)}
+#mail-picker svg{color:var(--accent)}
+#mail-picker #gmail svg:first-child{color:#d3392d}
+#mail-picker svg:last-child{margin-left:auto}
+#mail-picker #default-mail:hover{text-decoration:underline}
 #image-viewer{padding:0;color:white;background:#151820;border:1px solid #ffffff30;border-radius:16px;width:min(96vw,1780px);height:92vh;height:92dvh;max-width:none;max-height:none}
 #image-viewer::backdrop{background:#090d20c9}
 #image-viewer[open]{display:flex;flex-direction:column}
@@ -222,32 +235,35 @@ html:has(#image-viewer[open]){overflow:hidden}
   .viewer-bar strong{font-size:12px;line-height:1.3}
   #image-viewer{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0}
 }
-#contact{align-items:start}
-#contact a{display:flex;width:fit-content;min-height:46px}
-#contact a svg{color:var(--accent)}
-form button svg{transition:transform .25s}
-form button:hover svg{transform:translate(3px,-3px)}
-form[aria-busy=true] button svg{display:none}
-label{display:block;font-size:15px;font-weight:600;margin-bottom:16px}
-input,textarea{width:100%;display:block;border:1px solid #c6d3e7;background:white;border-radius:9px;padding:10px 12px;margin-top:5px;color:inherit;font:inherit;font-weight:400;font-size:16px;line-height:1.5;resize:vertical}
+/* Direct contact links work with the visitor's mail and calling apps. */
+#contact{text-align:center}
+#contact h2{margin-bottom:14px}
+#contact p{max-width:60ch;margin:0 auto 32px;text-wrap:balance}
+.contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:850px;margin:auto;font-style:normal}
+.contact-links a{
+  padding:22px;gap:16px;text-align:left;border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 5px 22px #183c7309;
+}
+.contact-links a:hover{transform:translateY(-3px);box-shadow:0 10px 26px #205bea19}
+.contact-links svg{color:var(--accent);flex:none}
+.contact-links svg:first-child{width:50px;height:50px;padding:13px;background:#edf4ff;border-radius:50%}
+.contact-links svg:last-child{margin-left:auto}
+.contact-links small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+@media(max-width:880px){
+  .contact-links{grid-template-columns:1fr;max-width:440px;gap:14px}
+}
+@media(max-width:500px){
+  .contact-links a{gap:10px;padding:16px 12px;font-size:clamp(13px,3.85vw,16px)}
+  .contact-links svg:first-child{width:38px;height:38px;padding:9px}
+  .contact-links svg:last-child{width:16px}
+}
+@media(max-width:350px){.contact-links svg:last-child{display:none}}
 [hidden]{display:none}
-form .btn{width:100%}
-button:disabled{opacity:.75;cursor:wait}
-[aria-busy=true] button:after{content:"";border:2px solid white;border-right-color:transparent;width:16px;height:16px;border-radius:50%;animation:spin .8s linear infinite}
-[role=status]{font-size:14px;margin:12px 0 0;text-align:center}
-#stop-waiting:not([hidden]){display:block;margin:0 auto;min-height:44px;color:#174fcf;font-size:14px}
-#stop-waiting:hover{text-decoration:underline}
-.draft-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px;margin-top:6px}
-#contact .draft-actions a{color:#174fcf;font-size:14px;gap:6px}
-.draft-actions a:hover{text-decoration:underline;text-underline-offset:4px}
-#long-draft{margin:12px 0 0}
-.error{color:#a01930}
-.success{color:#006846}
 footer{border-top:1px solid var(--line);background:var(--pale)}
 footer span{margin-right:auto}
 footer .bar{height:auto;padding:28px 0;flex-wrap:wrap;font-size:14px}
 footer a{min-height:44px}
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes intro-rise{from{transform:translateY(10px)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .reveal{animation:rise .55s ease-out}
 @media(max-width:1080px){
@@ -340,7 +356,7 @@ footer a{min-height:44px}
   :root{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
   .progress,.pulse{display:none}
-  .tools li:is(:hover,:active),.tools li:is(:hover,:active) img,form button:hover svg{transform:none!important}
+  .tools li:is(:hover,:active),.tools li:is(:hover,:active) img,.contact-links a:hover{transform:none!important}
 }
 
 

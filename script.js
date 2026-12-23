@@ -22,6 +22,7 @@ const links = document.querySelectorAll("header a:not(.brand)");
 const caseStudy = find("#voice-agent");
 const portfolioTitle = document.title;
 const viewingCase = () => location.hash === "#voice-agent";
+let highlighted;
 function highlight() {
   let current = sections[0];
   for (const section of sections) {
@@ -29,6 +30,8 @@ function highlight() {
   }
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = find("#contact");
   if (viewingCase()) current = find("#projects");
+  if (highlighted === current) return;
+  highlighted = current;
   for (const link of links) {
     if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -116,7 +119,6 @@ function updateView(event) {
 }
 addEventListener("hashchange",updateView);
 updateView();
-paintScroll();
 if ("IntersectionObserver" in window && motion.matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -177,113 +179,25 @@ addEventListener("resize", () => {
 });
 addEventListener("hashchange", () => viewer.close());
 
-const form = find("#message-form");
-const submit = form.querySelector('[type="submit"]');
-const statusLine = find("#message-status");
-const caption = submit.querySelector("span");
-const destination = new URL(form.action);
-const recipient = destination.pathname.slice(1);
-const endpoint = new URL("/ajax/" + recipient, destination.origin);
-const fields = [...form.querySelectorAll("[required]")];
-const drafts = find("#draft-options");
-const stopWaiting = find("#stop-waiting");
-const hosted = ["https:", "http:"].includes(location.protocol);
-const defaultNote = hosted ? statusLine.textContent :
-  "This local copy prepares a draft for you to send in Gmail or your email app.";
-
-function report(message, type = "") {
-  statusLine.className = type;
-  statusLine.textContent = message;
-}
-report(defaultNote);
-
-// Give visitors a way to keep their message if direct delivery is unavailable.
-// Only open the chosen mail service when the visitor clicks its link.
-function offerDraft(data, note, type = "") {
-  const body = data.get("message") + "\r\n\r\n" + data.get("name") + "\r\n" + data.get("email");
-  const subject = encodeURIComponent(data.get("subject"));
-  const text = encodeURIComponent(body);
-  const long = text.length + subject.length > 1750;
-  const suffix = long ? "" : "&body=" + text;
-  find("#mail-draft").href = "mailto:" + recipient + "?subject=" + subject + suffix;
-  find("#gmail-draft").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" +
-    encodeURIComponent(recipient) + "&su=" + subject + suffix;
-  find("#long-draft").hidden = !long;
-  find("#long-draft textarea").value = long ? body : "";
-  const guidance = long ? "Copy the long message below and paste it into your email." :
-    type ? "You can also send it directly using an email app." :
-    "Choose an email app and press Send there.";
-  report(note + " " + guidance, type);
-  drafts.hidden = false;
-}
-find("#long-draft textarea").onfocus = event => event.target.select();
-function clearDraft() {
-  drafts.hidden = true;
-  find("#mail-draft").removeAttribute("href");
-  find("#gmail-draft").removeAttribute("href");
-  find("#long-draft textarea").value = "";
-}
-form.oninput = event => {
-  event.target.setCustomValidity("");
-  clearDraft();
-  report(defaultNote);
-};
-form.onsubmit = async event => {
-  event.preventDefault();
-  if (submit.disabled || form.elements._honey.value) return;
-  const data = new FormData(form);
-  for (const field of fields) {
-    if (!field.value.trim()) {
-      field.setCustomValidity("Please enter more than spaces.");
-      field.reportValidity();
-      return;
-    }
-    data.set(field.name, field.value.trim());
-  }
-  if (!hosted) {
-    offerDraft(data, "Your draft is ready.");
-    return;
-  }
-  clearDraft();
-  data.set("_subject", "Portfolio — " + data.get("subject"));
-  data.set("_replyto", data.get("email"));
-  data.set("_url", location.origin + location.pathname);
-  submit.disabled = true;
-  fields.forEach(field => field.readOnly = true);
-  caption.textContent = "Sending…";
-  form.setAttribute("aria-busy", "true");
-  report("Waiting for confirmation…");
-  const controller = new AbortController();
-  const slowResponse = setTimeout(() => {
-    report("Still waiting for confirmation. Your message may already have been received.");
-    stopWaiting.hidden = false;
-  }, 10000);
-  stopWaiting.onclick = () => controller.abort();
-  const timeout = setTimeout(() => controller.abort(), 75000);
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST", body: data, headers: {Accept:"application/json"}, signal:controller.signal
+// Keep native mail links available when the browser lacks modal support.
+const mailPicker = find("#mail-picker");
+if (typeof mailPicker.showModal === "function") {
+  for (const link of document.querySelectorAll('#contact a[href^="mailto:"], footer a[href^="mailto:"]')) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const address = link.pathname;
+      const recipient = encodeURIComponent(address);
+      find("#mail-recipient").textContent = "To " + address;
+      find("#gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + recipient;
+      find("#outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + recipient;
+      find("#default-mail").href = link.href;
+      mailPicker.showModal();
     });
-    const result = await response.json();
-    if (/activat|confirm your email|verify your email/i.test(result.message || "")) {
-      offerDraft(data, "The form is awaiting activation.", "error");
-      return;
-    }
-    if (!response.ok || result.error || ![true, "true"].includes(result.success)) {
-      throw new Error("Submission unconfirmed");
-    }
-    form.reset();
-    report("Thanks! FormSubmit accepted your message.", "success");
-  } catch {
-    offerDraft(data, "Submission couldn’t be confirmed. Your message may still arrive.", "error");
-  } finally {
-    clearTimeout(slowResponse);
-    clearTimeout(timeout);
-    stopWaiting.hidden = true;
-    stopWaiting.onclick = null;
-    form.removeAttribute("aria-busy");
-    fields.forEach(field => field.readOnly = false);
-    submit.disabled = false;
-    caption.textContent = "Send Message";
   }
-};
+  mailPicker.addEventListener("click", event => {
+    if (event.target === mailPicker || event.target.closest("button, a")) mailPicker.close();
+  });
+  addEventListener("hashchange", () => mailPicker.close());
+}

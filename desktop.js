@@ -259,16 +259,16 @@
       const shader=gl.createShader(type);
       gl.shaderSource(shader,source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
       gl.attachShader(program,shader);
       gl.deleteShader(shader);
     }
     attach(gl.VERTEX_SHADER,vertexSource);
     attach(gl.FRAGMENT_SHADER,fragmentSource);
     gl.linkProgram(program);
+    // Build the mesh while the driver compiles both shaders.
+    const {vertices,indices}=buildModel();
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    const {vertices,indices}=buildModel();
     function bind(target,values){
       gl.bindBuffer(target,gl.createBuffer());
       gl.bufferData(target,values,gl.STATIC_DRAW);
@@ -377,13 +377,18 @@
       if(reduced.matches||elapsed>=1190)entering=false;
       const lifts=entering ? [drop(elapsed),drop(elapsed-100),drop(elapsed-190)] : [0,0,0];
       draw(38+angle,26+tilt,lifts);
-      canvas.setAttribute('aria-valuenow',Math.round(wrap(angle)));
+      const value=String(Math.round(wrap(angle)));
+      if(canvas.getAttribute('aria-valuenow')!==value)canvas.setAttribute('aria-valuenow',value);
       if(entering||angle!==target||tilt!==targetTilt)schedule();
     }
     function resize(){
-      const density=clamp(devicePixelRatio||1,1.6,2.5);
-      canvas.width=Math.max(1,Math.round(host.clientWidth*density));
-      canvas.height=Math.max(1,Math.round(host.clientHeight*density));
+      if(!host.clientWidth || !host.clientHeight)return;
+      const density=clamp(devicePixelRatio||1,1.25,2);
+      const width=Math.round(host.clientWidth*density);
+      const height=Math.round(host.clientHeight*density);
+      if(canvas.width===width && canvas.height===height)return;
+      canvas.width=width;
+      canvas.height=height;
       schedule();
     }
     function reset(){
@@ -454,10 +459,26 @@
     image.hidden=true;
     canvas.hidden=false;
   }
-  image.decode().then(start).catch(error=>{
-    canvas.hidden=true;
-    image.hidden=false;
-    console.warn('3D desktop unavailable. Showing the original image.',error);
-  });
+  // Paint the hero before starting WebGL. Visitors opening a project directly
+  // don't need a GPU context until the desktop comes into view.
+  async function prepareDesktop(){
+    try{
+      await image.decode();
+      await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+      start();
+    }catch(error){
+      canvas.hidden=true;
+      image.hidden=false;
+      console.warn('3D desktop unavailable. Showing the original image.',error);
+    }
+  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      prepareDesktop();
+    },{rootMargin:'150px'});
+    observer.observe(host);
+  }else prepareDesktop();
 })();
 
